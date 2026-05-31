@@ -1,23 +1,19 @@
 import { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
-import { customCompleteCartWorkflow } from "../../../../../workflows/custom-complete-cart"
+import { completeCartWorkflow } from "@medusajs/medusa/core-flows"
 
 export const POST = async (req: MedusaRequest, res: MedusaResponse) => {
   const { id } = req.params
-
   try {
-    const { result } = await customCompleteCartWorkflow(req.scope).run({
-      input: { cart_id: id },
+    const { result } = await completeCartWorkflow(req.scope).run({
+      input: { id: id },
+      throwOnError: false 
     })
-
-    res.json({
+    return res.json({
       type: "order",
       order: result,
     })
   } catch (error: any) {
-    console.error("Workflow error:", error)
-    res.status(500).json({
-      type: "error",
-      message: error.message,
-    })
+    console.error("ERROR:", error)
+    return res.status(500).json({ type: "error", message: error.message })
   }
 }
