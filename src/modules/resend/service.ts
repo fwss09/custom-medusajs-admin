@@ -75,7 +75,7 @@ import {
         case Templates.ORDER_PLACED:
           return "Order Confirmation"
         case Templates.ORDER_SHIPPED:
-          return "Your order has been shipped!"
+          return "Ваше замовлення відправлено"
         default:
           return "New Email"
       }
@@ -104,7 +104,11 @@ import {
   
       if (error || !data) {
         this.logger.error("Failed to send email", error)
-        return {}
+        throw new Error(
+          `Resend failed to send ${notification.template}: ${
+            error?.message || "no message details returned"
+          }`
+        )
       }
   
       return { id: data.id }
