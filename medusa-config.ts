@@ -75,6 +75,22 @@ module.exports = defineConfig({
               apiKey: process.env.STRIPE_API_KEY,
             },
           },
+          {
+            resolve: "./src/modules/liqpay",
+            id: "liqpay",
+            options: {
+              publicKey: process.env.LIQPAY_PUBLIC_KEY,
+              privateKey: process.env.LIQPAY_PRIVATE_KEY,
+              sandbox:
+                process.env.LIQPAY_SANDBOX !== undefined
+                  ? process.env.LIQPAY_SANDBOX === "true"
+                  : undefined,
+              action: process.env.LIQPAY_ACTION === "hold" ? "hold" : "pay",
+              apiVersion: process.env.LIQPAY_API_VERSION === "3" ? 3 : 7,
+              serverUrl: process.env.LIQPAY_SERVER_URL,
+              resultUrl: process.env.LIQPAY_RESULT_URL,
+            },
+          },
         ],
       },
     },
